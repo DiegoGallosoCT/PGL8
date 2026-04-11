@@ -19,14 +19,17 @@ const photoRenderer = {
   asCard: (photo) => {
     let html = `
     <div class="col-md-4">
-    <a href="./photo_detail.html">
+    <a href="./photo_detail.html?photoId=${photo.photoId}">
     <div class="card bg-dark text-light">
         <img src="${photo.url}" class="card-img-top">
 
         <div class="card-body">
         <h5 class="card-title text-center">${photo.title}</h5>
         <p class="card-text">${photo.description}</p>
-        <p class="text-end">@${photo.userId}</p>
+        <p class="text-end">
+            @${photo.username}
+            <img src="${photo.avatarUrl}" class="photo-user-avatar">
+        </p>
         </div>
     </div>
     </a>

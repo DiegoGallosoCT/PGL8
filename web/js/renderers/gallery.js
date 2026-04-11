@@ -1,8 +1,8 @@
 import { parseHTML } from "../utils/parseHTML.js";
-import { photoRenderer } from "./photo.js";
+import { photoRenderer } from "./photos.js";
 
 const galleryRenderer = {
-    asGallery: (photos) => {
+    asCardGallery: (photos) => {
         let gallery = document.createElement("div")
         gallery.className = "photoGallery";
         let fila = parseHTML("<div class='row'></div>");

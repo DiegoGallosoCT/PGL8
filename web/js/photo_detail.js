@@ -1,21 +1,33 @@
 "use strict";
 
-import { parseHTML } from "./utils/parseHTML.js";
-import { photoRenderer } from "./renderers/photo.js";
+import { photoRenderer } from "/js/renderers/photos.js";
+import { photosAPI_auto } from "/js/api/_photos.js";
+import { messageRenderer } from "/js/renderers/messages.js";
 
-function main() {
-  
-  let photo ={
-    title: "Samoyed",
-    description: "A very good boy.",
-    userId: 1,
-    url: "https://i.ibb.co/tY1Jcnc/wlZCfCv.jpg",
-    date: "15/08/2020",
-  }
+// Get the ID of the photo to load from the URL params
+let urlParams = new URLSearchParams(window.location.search);
+let photoId = urlParams.get("photoId");
 
-  let contenedor = document.getElementById("photo-details-column");
-  let foto = photoRenderer.asDetails(photo);
-  contenedor.appendChild(foto);
+async function main() {
+    // Check that we have an ID before doing anything else
+    if (photoId === null) {
+        messageRenderer.showErrorMessage("Please, provide a photoId");
+        return;
+    }
+
+    loadPhotoDetails();
+}
+
+async function loadPhotoDetails() {
+    let photoContainer = document.querySelector("#photo-details-column");
+    try {
+        let photo = await photosAPI_auto.getById(photoId)
+        let photoDetails = photoRenderer.asDetails(photo);
+        photoContainer.appendChild(photoDetails);
+    } catch (err) {
+        messageRenderer.showErrorMessage("Error loading photo", err);
+    }
 }
 
 document.addEventListener("DOMContentLoaded", main);
+
