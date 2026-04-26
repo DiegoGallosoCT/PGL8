@@ -20,6 +20,7 @@ body.dark {
 
 div.photo-block {
     text-align: center;
+    text-decoration-color: aliceblue;
     border-radius: 10px;
     background-color: #444;
     outline: 4px solid rgb(89, 1, 70);

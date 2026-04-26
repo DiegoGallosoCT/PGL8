@@ -23,16 +23,15 @@
         "description": "Creates a new entry in 'photos'",
         "route": "/photos",
         "method": "POST",
-        "sql": "INSERT INTO photos (title, description, date, url, visibility, userId) VALUES ($title, $description, $date, $url, $visibility, $userId)",
+        "sql": "INSERT INTO photos (title, description, url, visibility, userId) VALUES ($title, $description, $url, $visibility, $userId)",
         "request_body_params": [
             "title",
             "description",
-            "date",
             "url",
             "visibility",
             "userId"
         ],
-        "auth_required": true,
+        "auth_required": false,
         "allowed_roles": [
             "*"
         ]
@@ -50,7 +49,7 @@
             "visibility",
             "userId"
         ],
-        "auth_required": true,
+        "auth_required": false,
         "allowed_roles": [
             "*"
         ]
@@ -60,7 +59,7 @@
         "route": "/photos/$photoId",
         "method": "DELETE",
         "sql": "DELETE FROM photos WHERE photoId = $photoId",
-        "auth_required": true,
+        "auth_required": false,
         "allowed_roles": [
             "*"
         ]
